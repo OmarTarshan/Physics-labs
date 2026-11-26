@@ -5,15 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نظام إدارة معامل الفيزياء | كلية العلوم</title>
 
-  <!-- Google Font: Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -34,13 +31,10 @@
     };
   </script>
 
-  <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
-  <!-- QRCode.js CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-  <!-- Supabase JS v2 CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
@@ -50,7 +44,6 @@
       color: #0f172a;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -66,7 +59,6 @@
       background: #94a3b8;
     }
 
-    /* Toast Animation */
     @keyframes slideInToast {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
@@ -75,7 +67,6 @@
       animation: slideInToast 0.25s ease-out forwards;
     }
 
-    /* Print-Only QR Sticker Rules */
     @media print {
       body * {
         visibility: hidden !important;
@@ -98,9 +89,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden">
 
-  <!-- ======================================================== -->
-  <!-- PRINT-ONLY QR STICKER CONTAINER                          -->
-  <!-- ======================================================== -->
+
   <div id="print-sticker-area" class="hidden">
     <div class="w-80 border-2 border-slate-900 rounded-2xl p-6 text-center bg-white">
       <div class="text-xs font-extrabold text-[#1e3a8a] pb-2 border-b border-slate-200">
@@ -116,17 +105,13 @@
     </div>
   </div>
 
-  <!-- Mobile Sidebar Backdrop -->
   <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px] z-30 hidden lg:hidden"></div>
 
-  <!-- ======================================================== -->
-  <!-- MAIN APPLICATION SHELL                                   -->
-  <!-- ======================================================== -->
+
   <div class="min-h-screen flex">
 
-    <!-- Right-Hand Responsive Sidebar -->
     <aside id="sidebar" class="fixed lg:sticky top-0 right-0 z-40 h-screen w-72 bg-white border-l border-slate-200 flex flex-col transition-transform duration-300 translate-x-full lg:translate-x-0 shadow-xl lg:shadow-none">
-      <!-- Brand Header -->
+
       <div class="h-16 px-5 flex items-center justify-between border-b border-slate-100 shrink-0">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1e3a8a] via-[#2563eb] to-[#0d9488] text-white flex items-center justify-center shadow-sm">
@@ -142,7 +127,6 @@
         </button>
       </div>
 
-      <!-- Navigation Links -->
       <nav class="flex-1 p-3.5 space-y-1 overflow-y-auto">
         <p class="px-3 text-[11px] font-bold text-slate-400 mb-2">الأقسام الرئيسية</p>
 
@@ -203,7 +187,6 @@
         </div>
       </nav>
 
-      <!-- Sidebar Active Account Footer -->
       <div class="p-3.5 border-t border-slate-100 shrink-0">
         <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -222,10 +205,8 @@
       </div>
     </aside>
 
-    <!-- Main Content Area -->
     <div class="flex-1 flex flex-col min-w-0">
 
-      <!-- Top Header Bar -->
       <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer" aria-label="فتح القائمة">
@@ -236,27 +217,23 @@
           </div>
         </div>
 
-        <!-- Top Bar Status & Account Controls -->
         <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <!-- Database Connection Badge -->
+
           <div id="db-status-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border">
             <span class="w-2 h-2 rounded-full"></span>
             <span>وضع محلي</span>
           </div>
 
-          <!-- Active User Role Badge (Desktop) -->
           <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100/90 border border-slate-200/80">
             <span id="topbar-user-name" class="text-xs font-bold text-slate-800"></span>
             <span id="topbar-role-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md"></span>
           </div>
 
-          <!-- Quick Report Fault Button (Visible to all roles) -->
           <button onclick="openFaultModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-all cursor-pointer">
             <i class="fa-solid fa-triangle-exclamation"></i>
             <span class="hidden sm:inline">إبلاغ عن عطل</span>
           </button>
 
-          <!-- Login / Switch Account Button -->
           <button onclick="openLoginModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#172e6e] text-white text-xs font-bold shadow-xs transition-all cursor-pointer">
             <i class="fa-solid fa-user-shield"></i>
             <span class="hidden sm:inline">تسجيل الدخول / تبديل الحساب</span>
@@ -264,14 +241,10 @@
         </div>
       </header>
 
-      <!-- Main Dynamic Views -->
       <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
 
-        <!-- ================================================ -->
-        <!-- TAB 1: DASHBOARD                                 -->
-        <!-- ================================================ -->
+
         <section id="tab-dashboard" class="space-y-6">
-          <!-- Welcome / Export Bar -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 class="text-lg font-extrabold text-slate-900">نظرة عامة على معامل قسم الفيزياء</h3>
@@ -289,7 +262,6 @@
             </div>
           </div>
 
-          <!-- 4 KPI Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex items-center justify-between">
               <div>
@@ -374,9 +346,8 @@
             </div>
           </div>
 
-          <!-- Live Alerts Row -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Open Faults -->
+
             <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs">
               <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2.5">
@@ -390,7 +361,6 @@
               <div id="dash-alerts-faults" class="space-y-3"></div>
             </div>
 
-            <!-- Low Stock Consumables -->
             <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs">
               <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2.5">
@@ -406,9 +376,7 @@
           </div>
         </section>
 
-        <!-- ================================================ -->
-        <!-- TAB 2: EQUIPMENT                                 -->
-        <!-- ================================================ -->
+
         <section id="tab-equipment" class="hidden space-y-5">
           <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
             <div class="relative flex-1">
@@ -424,7 +392,7 @@
 
             <div class="flex flex-wrap sm:flex-nowrap gap-2.5">
               <select id="eq-filter-lab" onchange="renderEquipmentTable()" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-700 outline-none focus:border-[#2563eb]">
-                <!-- Dynamic Labs -->
+
               </select>
 
               <select id="eq-filter-status" onchange="renderEquipmentTable()" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-700 outline-none focus:border-[#2563eb]">
@@ -464,9 +432,7 @@
           </div>
         </section>
 
-        <!-- ================================================ -->
-        <!-- TAB 3: MAINTENANCE CENTER                        -->
-        <!-- ================================================ -->
+
         <section id="tab-maintenance" class="hidden space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap gap-2" id="maint-filter-group">
@@ -486,9 +452,7 @@
           <div id="maintenance-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
         </section>
 
-        <!-- ================================================ -->
-        <!-- TAB 4: CONSUMABLES                               -->
-        <!-- ================================================ -->
+
         <section id="tab-consumables" class="hidden space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -520,12 +484,10 @@
           </div>
         </section>
 
-        <!-- ================================================ -->
-        <!-- TAB 5: DYNAMIC LABS & CATEGORIES                 -->
-        <!-- ================================================ -->
+
         <section id="tab-taxonomy" class="hidden space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Dynamic Labs Panel -->
+
             <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col">
               <div class="p-5 border-b border-slate-100 flex items-center justify-between gap-2">
                 <div>
@@ -552,7 +514,6 @@
               </div>
             </div>
 
-            <!-- Dynamic Device Categories Panel -->
             <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col">
               <div class="p-5 border-b border-slate-100 flex items-center justify-between gap-2">
                 <div>
@@ -580,9 +541,7 @@
           </div>
         </section>
 
-        <!-- ================================================ -->
-        <!-- TAB 6: USERS MANAGEMENT (ADMIN ONLY)             -->
-        <!-- ================================================ -->
+
         <section id="tab-users" class="hidden space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -612,11 +571,9 @@
           </div>
         </section>
 
-        <!-- ================================================ -->
-        <!-- TAB 7: SYSTEM & DATABASE SETTINGS (ADMIN ONLY)   -->
-        <!-- ================================================ -->
+
         <section id="tab-settings" class="hidden space-y-6">
-          <!-- Supabase Cloud Connection Card -->
+
           <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div class="flex items-center gap-3">
@@ -657,7 +614,6 @@
               </button>
             </div>
 
-            <!-- Collapsible Ready-to-Run SQL Schema -->
             <div class="border border-slate-200 rounded-xl overflow-hidden">
               <button type="button" onclick="toggleSqlBox()" class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-800 cursor-pointer">
                 <span class="flex items-center gap-2">
@@ -679,9 +635,8 @@
             </div>
           </div>
 
-          <!-- QR Base URL & Backup Settings -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- QR Base URL -->
+
             <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs space-y-4">
               <div>
                 <h4 class="text-base font-extrabold text-slate-900">إعدادات رابط رموز الـ QR</h4>
@@ -698,7 +653,6 @@
               </button>
             </div>
 
-            <!-- JSON Backup & Reset -->
             <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs space-y-4">
               <div>
                 <h4 class="text-base font-extrabold text-slate-900">النسخ الاحتياطي وإعادة الضبط</h4>
@@ -727,9 +681,7 @@
     </div>
   </div>
 
-  <!-- ======================================================== -->
-  <!-- MODAL: LOGIN & ROLE SWITCHER                             -->
-  <!-- ======================================================== -->
+
   <div id="modal-login" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -786,9 +738,7 @@
     </div>
   </div>
 
-  <!-- ======================================================== -->
-  <!-- MODAL: ADD / EDIT EQUIPMENT                              -->
-  <!-- ======================================================== -->
+
   <div id="modal-equipment" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
@@ -861,9 +811,7 @@
     </div>
   </div>
 
-  <!-- ======================================================== -->
-  <!-- MODAL: DEVICE PROFILE & QR STICKER                       -->
-  <!-- ======================================================== -->
+
   <div id="modal-device-profile" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-2xl w-full max-w-xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
@@ -946,9 +894,6 @@
     </div>
   </div>
 
-  <!-- ======================================================== -->
-  <!-- MODAL: REPORT FAULT                                      -->
-  <!-- ======================================================== -->
   <div id="modal-fault" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -985,9 +930,7 @@
     </div>
   </div>
 
-  <!-- ======================================================== -->
-  <!-- MODAL: RESOLVE / MARK BROKEN NOTES                       -->
-  <!-- ======================================================== -->
+
   <div id="modal-maint-action" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -1012,9 +955,7 @@
     </div>
   </div>
 
-  <!-- ======================================================== -->
-  <!-- MODAL: ADD / EDIT CONSUMABLE                             -->
-  <!-- ======================================================== -->
+
   <div id="modal-consumable" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -1055,9 +996,7 @@
     </div>
   </div>
 
-  <!-- ======================================================== -->
-  <!-- MODAL: ADD / EDIT LAB                                    -->
-  <!-- ======================================================== -->
+
   <div id="modal-lab" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -1094,9 +1033,7 @@
     </div>
   </div>
 
-  <!-- ======================================================== -->
-  <!-- MODAL: ADD / EDIT CATEGORY                               -->
-  <!-- ======================================================== -->
+
   <div id="modal-category" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -1123,9 +1060,7 @@
     </div>
   </div>
 
-  <!-- ======================================================== -->
-  <!-- MODAL: ADD / EDIT USER (ADMIN ONLY)                      -->
-  <!-- ======================================================== -->
+
   <div id="modal-user" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -1166,9 +1101,7 @@
     </div>
   </div>
 
-  <!-- ======================================================== -->
-  <!-- MODAL: REUSABLE CONFIRMATION DIALOG (NO confirm())       -->
-  <!-- ======================================================== -->
+
   <div id="modal-confirm" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-slate-200 p-6 text-center space-y-4">
       <div class="w-12 h-12 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-xl mx-auto">
@@ -1185,16 +1118,11 @@
     </div>
   </div>
 
-  <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-5 left-5 z-[60] flex flex-col gap-2.5 max-w-xs w-full pointer-events-none"></div>
 
-  <!-- ======================================================== -->
-  <!-- JAVASCRIPT APPLICATION ENGINE                            -->
-  <!-- ======================================================== -->
+
   <script>
-    // =========================================================================
-    // 1. STORAGE KEYS, SQL SCHEMA & INITIAL SEED DATA
-    // =========================================================================
+
     const DATA_KEY = 'physics_lab_data_v2';
     const SETTINGS_KEY = 'physics_lab_settings_v2';
     const SESSION_KEY = 'physics_lab_session_v2';
@@ -1324,9 +1252,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       };
     }
 
-    // =========================================================================
-    // 2. APPLICATION STATE & SETTINGS
-    // =========================================================================
+
     let appState = createSeedData();
     let appSettings = loadSettings();
     let currentUser = null;
@@ -1373,9 +1299,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       } catch (e) { /* ignore */ }
     }
 
-    // =========================================================================
-    // 3. DATA SERVICE LAYER (SUPABASE LIVE + LOCALSTORAGE FALLBACK)
-    // =========================================================================
+
     const DataService = {
       isCloud() {
         return Boolean(appSettings.useSupabase && supabaseClient);
@@ -1470,9 +1394,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       }
     };
 
-    // =========================================================================
-    // 4. AUTHENTICATION & RBAC PERMISSIONS
-    // =========================================================================
+
     const ROLE_META = {
       admin:      { label: 'مدير النظام',   badgeClass: 'bg-indigo-100 text-[#1e3a8a]' },
       technician: { label: 'فني المعمل',    badgeClass: 'bg-teal-100 text-[#0d9488]' },
@@ -1516,7 +1438,6 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
           }
         }
       } catch (e) { /* ignore */ }
-      // Default on load: Admin for effortless exploration
       currentUser = appState.users.find(u => u.role === 'admin') || appState.users[0] || { full_name: 'د. سارة محمود', email: 'admin@sci.edu', role: 'admin' };
       saveSession();
     }
@@ -1531,7 +1452,6 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       const role = getRole();
       const meta = ROLE_META[role] || ROLE_META.student;
 
-      // Update Sidebar & Topbar User Info
       document.getElementById('sidebar-user-name').textContent = currentUser.full_name;
       document.getElementById('sidebar-user-role').textContent = meta.label;
       document.getElementById('sidebar-user-avatar').textContent = currentUser.full_name.trim().charAt(0);
@@ -1541,7 +1461,6 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       topBadge.textContent = meta.label;
       topBadge.className = `text-[11px] font-bold px-2 py-0.5 rounded-md ${meta.badgeClass}`;
 
-      // DB Status Badge
       const dbBadge = document.getElementById('db-status-badge');
       if (DataService.isCloud()) {
         dbBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border bg-emerald-50 text-emerald-700 border-emerald-200';
@@ -1551,7 +1470,6 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
         dbBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>وضع محلي</span>';
       }
 
-      // Sidebar Visibility
       document.getElementById('nav-maintenance').classList.toggle('hidden', !can('view_maintenance_tab'));
       document.getElementById('nav-consumables').classList.toggle('hidden', !can('view_consumables_tab'));
       document.getElementById('nav-taxonomy').classList.toggle('hidden', !can('view_taxonomy_tab'));
@@ -1559,7 +1477,6 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       document.getElementById('nav-settings').classList.toggle('hidden', !can('manage_settings'));
       document.getElementById('nav-management-divider').classList.toggle('hidden', !can('view_taxonomy_tab'));
 
-      // Action Buttons Visibility
       document.getElementById('btn-dash-add-device').classList.toggle('hidden', !can('add_edit_equipment'));
       document.getElementById('btn-dash-export-csv').classList.toggle('hidden', !can('export_csv'));
       document.getElementById('btn-dash-goto-maint').classList.toggle('hidden', !can('view_maintenance_tab'));
@@ -1570,7 +1487,6 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       document.getElementById('btn-cat-add').classList.toggle('hidden', !can('add_edit_taxonomy'));
       document.getElementById('btn-profile-print').classList.toggle('hidden', !can('print_qr'));
 
-      // Redirect away from restricted tab if role switched
       if (
         (currentTab === 'maintenance' && !can('view_maintenance_tab')) ||
         (currentTab === 'consumables' && !can('view_consumables_tab')) ||
@@ -1619,9 +1535,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       showToast(`تم التبديل إلى حساب: ${user.full_name} (${ROLE_META[user.role].label})`, 'info');
     }
 
-    // =========================================================================
-    // 5. NAVIGATION & HELPERS
-    // =========================================================================
+
     const TAB_TITLES = {
       dashboard:   'لوحة التحكم',
       equipment:   'الأجهزة والمعدات',
@@ -1640,7 +1554,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
     }
 
     function switchTab(tabId) {
-      // Enforce RBAC in JS logic
+
       if (tabId === 'maintenance' && !can('view_maintenance_tab')) return showToast('غير مصرح لك بالوصول لمركز الصيانة', 'error');
       if (tabId === 'consumables' && !can('view_consumables_tab')) return showToast('غير مصرح لك بالوصول لإدارة المستهلكات', 'error');
       if (tabId === 'taxonomy' && !can('view_taxonomy_tab')) return showToast('غير مصرح لك بالوصول لإعدادات المعامل', 'error');
@@ -1713,9 +1627,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">تم الإصلاح</span>`;
     }
 
-    // =========================================================================
-    // 6. MASTER RENDERING
-    // =========================================================================
+
     function renderAll() {
       updateSidebarBadges();
       populateDynamicFilterDropdowns();
@@ -1752,9 +1664,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       }
     }
 
-    // =========================================================================
-    // 7. DASHBOARD (KPIs, CHARTS, ALERTS)
-    // =========================================================================
+
     function renderDashboard() {
       const total = appState.equipment.length;
       const working = appState.equipment.filter(e => e.status === 'working').length;
@@ -1775,7 +1685,6 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
         renderCharts(working, maintenance, broken);
       }
 
-      // Open Faults Alerts
       const openFaults = appState.maintenance_logs
         .filter(l => l.status === 'open' || l.status === 'in_progress')
         .sort((a, b) => b.id - a.id)
@@ -1805,7 +1714,6 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
         }).join('');
       }
 
-      // Low Stock Alerts
       const lowItems = appState.consumables.filter(c => Number(c.quantity) <= Number(c.min_threshold));
       const stockBox = document.getElementById('dash-alerts-stock');
       if (!lowItems.length) {
@@ -1881,9 +1789,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       });
     }
 
-    // =========================================================================
-    // 8. EQUIPMENT CRUD & TABLE
-    // =========================================================================
+
     function renderEquipmentTable() {
       const q = (document.getElementById('eq-search-input').value || '').trim().toLowerCase();
       const labF = document.getElementById('eq-filter-lab').value;
@@ -1953,7 +1859,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
 
     function autoGenerateAssetTagIfNew() {
       const id = document.getElementById('eq-form-id').value;
-      if (id) return; // Don't overwrite when editing
+      if (id) return; 
       const labId = document.getElementById('eq-form-lab').value;
       const catCode = document.getElementById('eq-form-cat').value;
       if (labId && catCode) {
@@ -2015,7 +1921,6 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
         notes: document.getElementById('eq-form-notes').value.trim()
       };
 
-      // Prevent duplicate asset_tag
       const dup = appState.equipment.find(x => x.asset_tag.toLowerCase() === payload.asset_tag.toLowerCase() && String(x.id) !== String(editId));
       if (dup) return showToast('الكود الداخلي مستخدم بالفعل لجهاز آخر', 'error');
 
@@ -2047,9 +1952,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       });
     }
 
-    // =========================================================================
-    // 9. DEVICE PROFILE, QR CODE & DEEP LINK (?device=ASSET_TAG)
-    // =========================================================================
+
     function getQrTargetUrl(assetTag) {
       let base = (appSettings.qrBaseUrl || '').trim();
       if (!base) {
@@ -2089,7 +1992,6 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
         manualWrap.classList.add('hidden');
       }
 
-      // Generate real QR Code
       const qrBox = document.getElementById('profile-qr-box');
       qrBox.innerHTML = '';
       new QRCode(qrBox, {
@@ -2101,7 +2003,6 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
         correctLevel: QRCode.CorrectLevel.M
       });
 
-      // Render Maintenance History
       const logs = appState.maintenance_logs.filter(l => Number(l.equipment_id) === Number(d.id)).sort((a, b) => b.id - a.id);
       const histBox = document.getElementById('profile-history');
       if (!logs.length) {
@@ -2164,9 +2065,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       }
     }
 
-    // =========================================================================
-    // 10. MAINTENANCE LIFECYCLE
-    // =========================================================================
+
     function openFaultModal(preselectDeviceId = null) {
       if (!appState.equipment.length) return showToast('لا توجد أجهزة مسجلة للإبلاغ عنها', 'warning');
       const sel = document.getElementById('fault-device-select');
@@ -2335,9 +2234,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       showToast(isResolve ? 'تم إغلاق البلاغ وعودة الجهاز للعمل بكفاءة' : 'تم تحويل الجهاز إلى خارج الخدمة', isResolve ? 'success' : 'warning');
     }
 
-    // =========================================================================
-    // 11. CONSUMABLES CRUD
-    // =========================================================================
+
     function renderConsumablesTable() {
       const tbody = document.getElementById('consumables-tbody');
       if (!appState.consumables.length) {
@@ -2438,9 +2335,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       });
     }
 
-    // =========================================================================
-    // 12. DYNAMIC LABS & CATEGORIES CRUD
-    // =========================================================================
+
     function renderTaxonomyTables() {
       const labsTbody = document.getElementById('labs-tbody');
       labsTbody.innerHTML = appState.labs.map(l => `
@@ -2568,9 +2463,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       });
     }
 
-    // =========================================================================
-    // 13. USERS MANAGEMENT (ADMIN ONLY)
-    // =========================================================================
+
     function renderUsersTable() {
       const tbody = document.getElementById('users-tbody');
       tbody.innerHTML = appState.users.map(u => {
@@ -2640,9 +2533,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       });
     }
 
-    // =========================================================================
-    // 14. SETTINGS, SUPABASE CONNECTION, SQL SCRIPT, CSV & JSON BACKUP
-    // =========================================================================
+
     function renderSettingsTab() {
       document.getElementById('set-sb-url').value = appSettings.supabaseUrl || '';
       document.getElementById('set-sb-key').value = appSettings.supabaseKey || '';
@@ -2810,9 +2701,6 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       });
     }
 
-    // =========================================================================
-    // 15. MODALS & TOAST UTILITIES
-    // =========================================================================
     function openModal(id) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -2880,9 +2768,7 @@ CREATE POLICY "Public Access consumables" ON consumables FOR ALL USING (true) WI
       }
     });
 
-    // =========================================================================
-    // 16. BOOTSTRAP APPLICATION
-    // =========================================================================
+
     window.onload = async function () {
       appState = loadLocalData();
       if (appSettings.useSupabase && appSettings.supabaseUrl && appSettings.supabaseKey) {
