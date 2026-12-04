@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>نظام إدارة معامل الفيزياء | كلية العلوم</title>
+  <title>رَصْد | نظام إدارة معامل الفيزياء</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,13 +26,13 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <link rel="stylesheet" href="./css/style.css?v=4" />
+  <link rel="stylesheet" href="./css/style.css?v=5" />
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased overflow-x-clip">
 
   <div id="print-sticker-area" class="hidden">
     <div class="w-80 border-2 border-slate-900 rounded-2xl p-6 text-center bg-white">
-      <div class="text-xs font-extrabold text-[#1e3a8a] pb-2 border-b border-slate-200">كلية العلوم — قسم الفيزياء</div>
+      <div class="text-xs font-extrabold text-[#1e3a8a] pb-2 border-b border-slate-200">رَصْد — كلية العلوم | قسم الفيزياء</div>
       <div id="print-qr-box" class="flex justify-center my-4"></div>
       <div id="print-qr-tag" dir="ltr" class="font-mono text-xl font-extrabold text-slate-900 tracking-wider"></div>
       <div id="print-qr-name" class="text-base font-bold text-slate-800 mt-1"></div>
@@ -41,15 +41,14 @@
     </div>
   </div>
 
-  <!-- 1. FULL-SCREEN AUTHENTICATION GATE (#auth-screen) -->
   <div id="auth-screen" class="hidden min-h-[100dvh] flex items-center justify-center p-4 safe-bottom bg-gradient-to-br from-slate-100 via-blue-50/40 to-teal-50/40">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden my-auto">
       <div class="bg-gradient-to-l from-[#1e3a8a] via-[#2563eb] to-[#0d9488] p-7 text-white text-center">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-2xl mb-3 shadow-sm">
           <i class="fa-solid fa-atom"></i>
         </div>
-        <h1 class="text-xl font-extrabold">نظام إدارة معامل الفيزياء</h1>
-        <p class="text-xs text-blue-100 mt-1 font-medium">كلية العلوم — بوابة الإدارة والفنيين والطلاب</p>
+        <h1 class="text-2xl font-extrabold tracking-wide">رَصْد</h1>
+        <p class="text-xs text-blue-100 mt-1 font-medium">نظام إدارة معامل الفيزياء — كلية العلوم</p>
       </div>
 
       <div class="p-6 sm:p-7 space-y-5">
@@ -97,7 +96,6 @@
     </div>
   </div>
 
-  <!-- 2. ISOLATED PUBLIC QR DEVICE VIEW (#public-qr-screen) — MOBILE-FIRST RESPONSIVE -->
   <div id="public-qr-screen" class="hidden min-h-[100dvh] bg-slate-50 flex flex-col">
     <header class="sticky top-0 z-20 bg-gradient-to-l from-[#1e3a8a] to-[#0d9488] text-white px-4 py-3.5 shadow-sm shrink-0">
       <div class="max-w-xl mx-auto flex items-center justify-between gap-2.5">
@@ -106,8 +104,8 @@
             <i class="fa-solid fa-atom"></i>
           </div>
           <div class="min-w-0">
-            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">كلية العلوم — قسم الفيزياء</h1>
-            <p class="text-[11px] text-blue-100 truncate">بطاقة تعريف جهاز معملي</p>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">رَصْد — معامل الفيزياء</h1>
+            <p class="text-[11px] text-blue-100 truncate">كلية العلوم • بطاقة تعريف جهاز معملي</p>
           </div>
         </div>
         <span class="px-2.5 py-1 rounded-lg bg-white/15 text-[11px] font-bold shrink-0">عرض عام</span>
@@ -126,7 +124,6 @@
     </footer>
   </div>
 
-  <!-- 3. MAIN AUTHENTICATED DASHBOARD SHELL (#app-shell) -->
   <div id="app-shell" class="hidden">
     <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px] z-30 hidden lg:hidden"></div>
 
@@ -138,8 +135,8 @@
               <i class="fa-solid fa-atom text-lg"></i>
             </div>
             <div>
-              <h1 class="text-sm font-extrabold text-slate-900 leading-tight">إدارة معامل الفيزياء</h1>
-              <p class="text-[11px] font-semibold text-[#0d9488]">كلية العلوم</p>
+              <h1 class="text-base font-extrabold text-slate-900 leading-tight">رَصْد</h1>
+              <p class="text-[11px] font-semibold text-[#0d9488]">إدارة معامل الفيزياء</p>
             </div>
           </div>
           <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer" aria-label="إغلاق القائمة">
@@ -225,7 +222,6 @@
 
         <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
 
-          <!-- TAB 1: DASHBOARD -->
           <section id="tab-dashboard" class="space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -338,7 +334,6 @@
             </div>
           </section>
 
-          <!-- TAB 2: EQUIPMENT -->
           <section id="tab-equipment" class="hidden space-y-5">
             <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
               <div class="relative flex-1">
@@ -384,7 +379,6 @@
             </div>
           </section>
 
-          <!-- TAB 3: MAINTENANCE CENTER -->
           <section id="tab-maintenance" class="hidden space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex flex-wrap gap-2" id="maint-filter-group">
@@ -410,7 +404,6 @@
             <div id="maintenance-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
           </section>
 
-          <!-- TAB 4: CONSUMABLES -->
           <section id="tab-consumables" class="hidden space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -441,7 +434,6 @@
             </div>
           </section>
 
-          <!-- TAB 5: LABS & CATEGORIES -->
           <section id="tab-taxonomy" class="hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col">
@@ -495,7 +487,6 @@
             </div>
           </section>
 
-          <!-- TAB 6: USERS MANAGEMENT (PROFILES + SUPABASE AUTH) -->
           <section id="tab-users" class="hidden space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -529,7 +520,6 @@
     </div>
   </div>
 
-  <!-- MODALS (MOBILE-SAFE SCROLLING & STICKY ACTIONS) -->
   <div id="modal-equipment" class="modal-overlay fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full sm:max-w-lg shadow-2xl border border-slate-200 overflow-hidden max-h-[90dvh] flex flex-col">
       <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
@@ -846,7 +836,6 @@
     </div>
   </div>
 
-  <!-- Add / Edit Category Modal (WITH DEFAULT CATEGORY IMAGE) -->
   <div id="modal-category" class="modal-overlay fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/50 backdrop-blur-[2px]">
     <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full sm:max-w-md shadow-2xl border border-slate-200 overflow-hidden max-h-[90dvh] flex flex-col">
       <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
@@ -955,6 +944,6 @@
 
   <div id="toast-container" class="fixed bottom-5 left-5 right-5 sm:right-auto z-[70] flex flex-col gap-2.5 sm:max-w-xs pointer-events-none"></div>
 
-  <script src="./js/app.js?v=4"></script>
+  <script src="./js/app.js?v=5"></script>
 </body>
 </html>
